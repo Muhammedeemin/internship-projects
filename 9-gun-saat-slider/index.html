@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saat ve Slider</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+
+    #clock {
+      font-size: 36px;
+      font-weight: bold;
+      color: #004080;
+      margin-bottom: 30px;
+    }
+
+    .slider {
+      position: relative;
+      width: 400px;
+      height: 250px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 3px solid #ccc;
+      border-radius: 10px;
+    }
+
+    .slider img {
+      width: 100%;
+      height: 250px;
+      display: none;
+      object-fit: cover;
+    }
+
+    .slider img.active {
+      display: block;
+    }
+
+    .slider-controls {
+      margin-top: 10px;
+    }
+
+    .slider-controls button {
+      padding: 8px 15px;
+      margin: 0 5px;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .slider-controls button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="clock">Yükleniyor...</div>
+
+  <div class="slider">
+    <img src="https://via.placeholder.com/400x250/004080/ffffff?text=1.Görsel" class="active">
+    <img src="https://via.placeholder.com/400x250/0066cc/ffffff?text=2.Görsel">
+    <img src="https://via.placeholder.com/400x250/3399ff/ffffff?text=3.Görsel">
+  </div>
+
+  <div class="slider-controls">
+    <button onclick="prevSlide()">⏮️ Geri</button>
+    <button onclick="nextSlide()">⏭️ İleri</button>
+  </div>
+
+  <script>
+    // SAAT GÖSTERİMİ
+    function updateClock() {
+      const now = new Date();
+      let saat = String(now.getHours()).padStart(2, '0');
+      let dakika = String(now.getMinutes()).padStart(2, '0');
+      let saniye = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById("clock").textContent = `${saat}:${dakika}:${saniye}`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); // sayfa yüklenince de göster
+
+    // SLIDER SİSTEMİ
+    const images = document.querySelectorAll('.slider img');
+    let current = 0;
+
+    function showSlide(index) {
+      images.forEach((img, i) => {
+        img.classList.toggle('active', i === index);
+      });
+    }
+
+    function nextSlide() {
+      current = (current + 1) % images.length;
+      showSlide(current);
+    }
+
+    function prevSlide() {
+      current = (current - 1 + images.length) % images.length;
+      showSlide(current);
+    }
+
+    setInterval(nextSlide, 3000); // Otomatik geçiş 3 saniyede bir
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+  padding: 2rem;
+  margin: 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+  color: #004080;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  color: #0066cc;
+  margin-top: 2rem;
+}
+
+p {
+  line-height: 1.6;
+  font-size: 1.1rem;
+  color: #333;
+}

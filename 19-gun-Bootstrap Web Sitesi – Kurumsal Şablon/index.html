@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kurumsal Web Sitesi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    section { padding: 60px 0; }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="70">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Bilgi İşlem</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#hakkimizda">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#duyurular">Duyurular</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kadro">Kadro</a></li>
+          <li class="nav-item"><a class="nav-link" href="#iletisim">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hakkımızda -->
+  <section id="hakkimizda" class="bg-light">
+    <div class="container">
+      <h2 class="text-primary mb-4">Hakkımızda</h2>
+      <p>
+        Üniversitemizin Bilgi İşlem Daire Başkanlığı; bilişim teknolojilerinin etkin ve verimli kullanımını sağlamak, alt yapıyı geliştirmek ve kullanıcı memnuniyetini artırmak amacıyla hizmet vermektedir.
+      </p>
+    </div>
+  </section>
+
+  <!-- Duyurular -->
+  <section id="duyurular">
+    <div class="container">
+      <h2 class="text-primary mb-4">Son Duyurular</h2>
+      <ul class="list-group">
+        <li class="list-group-item">🔔 2025 Güz Dönemi Akademik Takvimi Yayınlandı</li>
+        <li class="list-group-item">🔔 Bilgi İşlem Sistem Bakımı - 26 Temmuz 2025</li>
+        <li class="list-group-item">🔔 Web Sitesi Güncellemesi Tamamlandı</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kadro -->
+  <section id="kadro" class="bg-light">
+    <div class="container">
+      <h2 class="text-primary mb-4">Akademik Kadro</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card mb-4">
+            <div class="card-body">
+              <h5 class="card-title">Dr. Ahmet Yılmaz</h5>
+              <p class="card-text">Bölüm Başkanı</p>
+              <p class="card-text">ahmet.yilmaz@uni.edu.tr</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card mb-4">
+            <div class="card-body">
+              <h5 class="card-title">Öğr. Gör. Ayşe Demir</h5>
+              <p class="card-text">Web Sorumlusu</p>
+              <p class="card-text">ayse.demir@uni.edu.tr</p>
+            </div>
+          </div>
+        </div>
+        <!-- İstersen diğer personelleri de ekleyebilirim -->
+      </div>
+    </div>
+  </section>
+
+  <!-- İletişim -->
+  <section id="iletisim">
+    <div class="container">
+      <h2 class="text-primary mb-4">İletişim</h2>
+      <form>
+        <div class="mb-3">
+          <label class="form-label">Ad Soyad</label>
+          <input type="text" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">E-posta</label>
+          <input type="email" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Mesajınız</label>
+          <textarea class="form-control" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Gönder</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-white text-center py-3">
+    <small>© 2025 Üniversite Bilgi İşlem Dairesi</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

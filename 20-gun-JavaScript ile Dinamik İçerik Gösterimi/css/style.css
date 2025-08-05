@@ -1,0 +1,16 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.alert {
+  font-weight: 500;
+}
+
+.list-group-item strong {
+  color: #0d6efd;
+}

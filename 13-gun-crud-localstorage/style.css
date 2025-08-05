@@ -1,0 +1,26 @@
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h2 {
+  color: #333;
+  font-weight: 600;
+}
+
+#studentForm input {
+  border-radius: 8px;
+}
+
+button {
+  border-radius: 8px !important;
+}
+
+table th, table td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+table td button {
+  min-width: 80px;
+}

@@ -1,0 +1,75 @@
+// Sayfa yüklendiğinde veri çekilir
+let talepler = JSON.parse(localStorage.getItem("talepler")) || [];
+
+// Tabloyu yenileme fonksiyonu
+function tabloyuYenile() {
+  const tbody = document.getElementById("talepTablo");
+  const seciliDurum = document.getElementById("durumFiltre").value;
+  tbody.innerHTML = "";
+
+  let filtreli = talepler;
+  if (seciliDurum !== "Tümü") {
+    filtreli = talepler.filter(t => t.durum === seciliDurum);
+  }
+
+  if (filtreli.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center">Kayıt bulunamadı.</td></tr>';
+    return;
+  }
+
+  filtreli.forEach((talep, index) => {
+    if (!talep.durum) talep.durum = "Bekliyor";
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${talep.adSoyad}</td>
+      <td>${talep.email}</td>
+      <td>${talep.birim}</td>
+      <td>${talep.talep}</td>
+      <td>${talep.tarih}</td>
+      <td>
+        <select onchange="durumGuncelle(${index}, this.value)" class="form-select form-select-sm">
+          <option ${talep.durum === "Bekliyor" ? "selected" : ""}>Bekliyor</option>
+          <option ${talep.durum === "Tamamlandı" ? "selected" : ""}>Tamamlandı</option>
+        </select>
+      </td>
+      <td><button onclick="sil(${index})" class="btn btn-danger btn-sm">Sil</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// Durum güncelleme
+function durumGuncelle(index, yeniDurum) {
+  talepler[index].durum = yeniDurum;
+  localStorage.setItem("talepler", JSON.stringify(talepler));
+  tabloyuYenile();
+}
+
+// Silme işlemi
+function sil(index) {
+  if (confirm("Bu talebi silmek istiyor musunuz?")) {
+    talepler.splice(index, 1);
+    localStorage.setItem("talepler", JSON.stringify(talepler));
+    tabloyuYenile();
+  }
+}
+
+// Filtre değiştiğinde tabloyu yenile
+document.getElementById("durumFiltre").addEventListener("change", tabloyuYenile);
+
+// CSV Dışa Aktarma
+function csvDisariAktar() {
+  let csv = "Ad Soyad,E-posta,Birim,Talep,Tarih,Durum\n";
+  talepler.forEach(t => {
+    csv += `"${t.adSoyad}","${t.email}","${t.birim}","${t.talep}","${t.tarih}","${t.durum || 'Bekliyor'}"\n`;
+  });
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "talepler.csv";
+  link.click();
+}
+
+// Sayfa yüklendiğinde tabloyu hazırla
+tabloyuYenile();

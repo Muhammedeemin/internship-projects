@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JS Form Doğrulama</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="container mt-5">
+    <h2 class="mb-4">JavaScript ile Gelişmiş Doğrulama</h2>
+    <form id="iletisimFormu">
+      <div class="mb-3">
+        <label for="ad" class="form-label">Ad Soyad</label>
+        <input type="text" class="form-control" id="ad" placeholder="Adınızı giriniz" />
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">E-posta</label>
+        <input type="email" class="form-control" id="email" placeholder="ornek@site.com" />
+      </div>
+
+      <div class="mb-3">
+        <label for="mesaj" class="form-label">Mesaj</label>
+        <textarea class="form-control" id="mesaj" rows="4" placeholder="Mesajınızı yazınız"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Gönder</button>
+    </form>
+
+    <!-- Geri Bildirim Alanı -->
+    <div id="uyari" class="alert alert-danger mt-3 d-none" role="alert"></div>
+  </div>
+
+  <script>
+    // Form referansı
+    const form = document.getElementById("iletisimFormu");
+
+    // Uyarı kutusu referansı
+    const uyariKutusu = document.getElementById("uyari");
+
+    // Olay dinleyici
+    form.addEventListener("submit", function (e) {
+      // input değerlerini al
+      const ad = document.getElementById("ad").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const mesaj = document.getElementById("mesaj").value.trim();
+
+      // Hata mesajlarını birleştir
+      let hata = "";
+
+      if (ad === "") {
+        hata += "• Ad Soyad alanı boş bırakılamaz.<br>";
+      }
+      if (email === "") {
+        hata += "• E-posta alanı boş bırakılamaz.<br>";
+      } else if (!email.includes("@") || !email.includes(".")) {
+        hata += "• Lütfen geçerli bir e-posta adresi giriniz.<br>";
+      }
+      if (mesaj.length < 10) {
+        hata += "• Mesaj en az 10 karakter olmalıdır.<br>";
+      }
+
+      if (hata !== "") {
+        e.preventDefault(); // Form gönderimini durdur
+        uyariKutusu.innerHTML = hata;
+        uyariKutusu.classList.remove("d-none");
+      } else {
+        uyariKutusu.classList.add("d-none");
+        alert("Form başarıyla gönderildi!"); // İsteğe bağlı başarı mesajı
+      }
+    });
+  </script>
+</body>
+</html>

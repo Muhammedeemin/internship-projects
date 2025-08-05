@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Yönetici Girişi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="d-flex justify-content-center align-items-center vh-100 bg-light">
+
+  <div class="card p-4" style="width: 400px;">
+    <ul class="nav nav-tabs mb-3" id="tabMenu">
+      <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="tab" href="#girisTab">Giriş</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="tab" href="#kayitTab">Kayıt Ol</a>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- GİRİŞ FORMU -->
+      <div id="girisTab" class="tab-pane fade show active">
+        <form id="girisForm">
+          <input type="text" id="girisKullanici" class="form-control mb-2" placeholder="Kullanıcı Adı" required>
+          <input type="password" id="girisSifre" class="form-control mb-2" placeholder="Şifre" required>
+          <button class="btn btn-primary w-100">Giriş Yap</button>
+        </form>
+      </div>
+
+      <!-- KAYIT FORMU -->
+      <div id="kayitTab" class="tab-pane fade">
+        <form id="kayitForm">
+          <input type="text" id="kayitKullanici" class="form-control mb-2" placeholder="Yeni Kullanıcı Adı" required>
+          <input type="password" id="kayitSifre" class="form-control mb-2" placeholder="Yeni Şifre" required>
+          <button class="btn btn-success w-100">Kayıt Ol</button>
+        </form>
+      </div>
+    </div>
+
+    <p id="hata" class="text-danger mt-2 text-center"></p>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

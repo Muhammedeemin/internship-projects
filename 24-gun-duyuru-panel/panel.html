@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Duyuru Paneli</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="p-4">
+  <h2>Duyuru Paneli</h2>
+  <button class="btn btn-danger float-end" onclick="cikisYap()">Çıkış Yap</button>
+
+  <form id="duyuruForm" class="mt-4">
+    <input type="text" id="baslik" class="form-control mb-2" placeholder="Duyuru Başlığı" required>
+    <textarea id="icerik" class="form-control mb-2" placeholder="Duyuru İçeriği" rows="3" required></textarea>
+    <button class="btn btn-success" id="ekleBtn">Ekle</button>
+    <button class="btn btn-warning d-none" id="guncelleBtn">Güncelle</button>
+  </form>
+
+  <div id="duyuruListesi" class="mt-4"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/duyuru.js"></script>
+</body>
+</html>

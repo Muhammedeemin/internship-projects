@@ -1,0 +1,88 @@
+/* Genel gövde ayarları */
+body {
+  background-color: #f5f7fa;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 2rem;
+  color: #333;
+}
+
+/* Kapsayıcı kart */
+.container-box {
+  background-color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Başlık stilleri */
+h1, h2 {
+  color: #004080;
+  font-weight: 600;
+}
+
+/* Buton stilleri */
+.btn {
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  font-weight: 500;
+}
+
+/* Tablo stilleri */
+.table th {
+  background-color: #004080;
+  color: white;
+}
+.table td, .table th {
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* Modal içeriği */
+.modal-header {
+  background-color: #f0f4f8;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.modal-title {
+  font-weight: 600;
+  color: #004080;
+}
+
+/* Tooltip stilini özelleştirmek için Bootstrap varsayılanlarını geçersiz kılma */
+.tooltip-inner {
+  background-color: #004080 !important;
+  color: #fff;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+}
+
+/* Dropdown öğeleri */
+.dropdown-menu {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+/* Arama kutusu */
+#searchInput {
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #ccc;
+}
+
+/* Responsive uyum için medya sorguları */
+@media (max-width: 768px) {
+  .container-box {
+    padding: 1.25rem;
+  }
+
+  .table th, .table td {
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}

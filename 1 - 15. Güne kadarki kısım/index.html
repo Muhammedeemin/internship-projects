@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kapsamlı Öğrenci Sistemi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+</head>
+<body>
+  <div class="container-box">
+    <h1 class="mb-4">📋 Öğrenci Kayıt Sistemi</h1>
+
+    <!-- DROPDOWN -->
+    <div class="dropdown mb-3">
+      <button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown">
+        Bölümler
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Bilgisayar Mühendisliği</a></li>
+        <li><a class="dropdown-item" href="#">Elektrik-Elektronik</a></li>
+        <li><a class="dropdown-item" href="#">Makine Mühendisliği</a></li>
+      </ul>
+    </div>
+
+    <!-- TOOLTIP -->
+    <button type="button" class="btn btn-secondary mb-3" data-bs-toggle="tooltip" title="Yeni öğrenci eklemek için tıklayın">
+      Tooltip Test
+    </button>
+
+    <!-- ARAMA -->
+    <input type="text" id="searchInput" class="form-control mb-3" placeholder="Ad, bölüm veya e-posta ara...">
+
+    <!-- TABLO -->
+    <table class="table table-bordered" id="studentTable">
+      <thead>
+        <tr>
+          <th>Ad</th>
+          <th>Bölüm</th>
+          <th>E-posta</th>
+          <th>İşlem</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <!-- MODAL AÇMA BUTONU -->
+    <button class="btn btn-success mt-2" data-bs-toggle="modal" data-bs-target="#studentModal">
+      ➕ Yeni Öğrenci Ekle
+    </button>
+  </div>
+
+  <!-- MODAL FORM -->
+  <div class="modal fade" id="studentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form id="studentForm" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Öğrenci Bilgileri</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="text" id="name" class="form-control mb-2" placeholder="Ad Soyad" required />
+          <input type="text" id="department" class="form-control mb-2" placeholder="Bölüm" required />
+          <input type="email" id="email" class="form-control mb-2" placeholder="E-posta" required />
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS KODLARI -->
+  <script>
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el));
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+    let editIndex = null;
+
+    function renderTable(filteredList = students) {
+      const tbody = document.querySelector("#studentTable tbody");
+      tbody.innerHTML = "";
+      filteredList.forEach((s, i) => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${s.name}</td>
+            <td>${s.department}</td>
+            <td>${s.email}</td>
+            <td>
+              <button class="btn btn-sm btn-warning me-1" onclick="editStudent(${i})">Düzenle</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteStudent(${i})">Sil</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveToLocalStorage() {
+      localStorage.setItem("students", JSON.stringify(students));
+    }
+
+    document.getElementById("studentForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const student = {
+        name: document.getElementById("name").value,
+        department: document.getElementById("department").value,
+        email: document.getElementById("email").value,
+      };
+
+      if (editIndex === null) {
+        students.push(student);
+      } else {
+        students[editIndex] = student;
+        editIndex = null;
+      }
+
+      saveToLocalStorage();
+      this.reset();
+      bootstrap.Modal.getInstance(document.getElementById("studentModal")).hide();
+      renderTable();
+    });
+
+    function deleteStudent(index) {
+      if (confirm("Bu kaydı silmek istediğinize emin misiniz?")) {
+        students.splice(index, 1);
+        saveToLocalStorage();
+        renderTable();
+      }
+    }
+
+    function editStudent(index) {
+      const s = students[index];
+      document.getElementById("name").value = s.name;
+      document.getElementById("department").value = s.department;
+      document.getElementById("email").value = s.email;
+      editIndex = index;
+      new bootstrap.Modal(document.getElementById("studentModal")).show();
+    }
+
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+      const query = this.value.toLowerCase();
+      const filtered = students.filter(s =>
+        s.name.toLowerCase().includes(query) ||
+        s.department.toLowerCase().includes(query) ||
+        s.email.toLowerCase().includes(query)
+      );
+      renderTable(filtered);
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Sekmeler ve Açılır İçerik</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .tab {
+      display: none;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-top: none;
+    }
+
+    .tab.active {
+      display: block;
+    }
+
+    .tab-buttons button {
+      margin-right: 10px;
+      padding: 8px 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .tab-buttons button:hover {
+      background-color: #0056b3;
+    }
+
+    .extra-content {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      border: 1px dashed #888;
+      background-color: #f9f9f9;
+    }
+
+    .toggle-btn {
+      margin-top: 10px;
+      padding: 8px 15px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📘 Kurumsal Web - Dinamik İçerik</h2>
+
+  <!-- Sekme Butonları -->
+  <div class="tab-buttons">
+    <button onclick="showTab('tab1')">📖 Hakkında</button>
+    <button onclick="showTab('tab2')">📞 İletişim</button>
+  </div>
+
+  <!-- Sekme İçerikleri -->
+  <div id="tab1" class="tab active">
+    <p>Bu bölümde fakültemizin eğitim, araştırma ve projeleri hakkında bilgiler yer almaktadır. Ayrıca akademik kadro ve öğrenci işleri bilgilerine buradan ulaşabilirsiniz.</p>
+  </div>
+
+  <div id="tab2" class="tab">
+    <p>İletişim için: <strong>rteu@erdogan.edu.tr</strong><br>Telefon: 0 (464) 123 45 67</p>
+  </div>
+
+  <hr>
+
+  <!-- Açılır İçerik -->
+  <button class="toggle-btn" onclick="toggleExtra()">📎 Devamını Göster / Gizle</button>
+  <div id="extraContent" class="extra-content">
+    <p>Bu alan yalnızca kullanıcı talep ettiğinde görünür. JavaScript yardımıyla açılır ve kapanır. Bu yapı; tanıtım, yardım, detaylı bilgi gibi içerikler için çok faydalıdır.</p>
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function toggleExtra() {
+      const extra = document.getElementById('extraContent');
+      extra.style.display = extra.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+
+</body>
+</html>

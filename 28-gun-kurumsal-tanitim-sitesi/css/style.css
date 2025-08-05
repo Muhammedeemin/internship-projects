@@ -1,0 +1,21 @@
+body {
+  background-color: #f4f6f9;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h3 {
+  color: #1c2c4c;
+}
+
+.table {
+  background-color: white;
+}
+
+.btn-danger {
+  transition: 0.3s;
+}
+
+.btn-danger:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}

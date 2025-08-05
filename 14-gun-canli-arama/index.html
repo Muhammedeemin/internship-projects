@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14. Gün – Canlı Arama ve Filtreleme</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+
+  <h2 class="mb-4">📋 Öğrenci Kayıt Listesi</h2>
+
+  <input type="text" id="searchInput" class="form-control mb-3" placeholder="Ad, bölüm veya e-posta ara...">
+
+  <table class="table table-bordered table-striped" id="studentTable">
+    <thead class="table-dark">
+      <tr>
+        <th>Ad</th>
+        <th>Bölüm</th>
+        <th>E-posta</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    function renderTable(filteredList = students) {
+      const tbody = document.querySelector("#studentTable tbody");
+      tbody.innerHTML = "";
+      filteredList.forEach(s => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${s.name}</td>
+          <td>${s.department}</td>
+          <td>${s.email}</td>`;
+        tbody.appendChild(row);
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+      const query = this.value.toLowerCase();
+      const filtered = students.filter(s =>
+        s.name.toLowerCase().includes(query) ||
+        s.department.toLowerCase().includes(query) ||
+        s.email.toLowerCase().includes(query)
+      );
+      renderTable(filtered);
+    });
+
+    renderTable();
+  </script>
+
+</body>
+</html>
